@@ -1,0 +1,34 @@
+MONGODB ATLAS DEPLOYMENT :-
+
+1. Cluster Tier:
+
+I would deploy the application on MongoDB Atlas using an M10 dedicated cluster for better performance, scalability and production usage.
+
+2. Shard Key:
+
+If the posts collection grows very large, I would choose userId as the shard key.
+
+Shard key: { userId: "hashed" }
+
+Reason:
+The userId field is frequently queried in the application. Q3 uses userId to calculate total posts per user, and Q4 creates an index on posts.userId. A hashed shard key also helps distribute data across shards.
+
+3. Replica Set Configuration:
+
+I would configure a 3-member replica set:
+- One Primary Node
+- Two Secondary Nodes
+
+The primary node handles write operations, while secondary nodes maintain copies of data and can serve eligible read operations.
+
+4. Read Availability:
+
+Three replica set members provide better read availability and fault tolerance. If the primary node fails, an eligible secondary can be elected as the new primary.
+
+5. Justification:
+
+The userId field is selected because posts are frequently accessed and grouped by userId in Q3. The index on userId in Q4 also improves query performance.
+
+6. Conclusion:
+
+MongoDB Atlas provides scalability, high availability, data replication and efficient data access for the social media application.

@@ -1,0 +1,134 @@
+db.posts.aggregate([
+    {
+        $match: {}
+    },
+    {
+        $lookup: {
+            from: "likes",
+            localField: "_id",
+            foreignField: "postId",
+            as: "postLikes"
+        }
+    },
+    {
+        $unwind: {
+            path: "$postLikes",
+            preserveNullAndEmptyArrays: true
+        }
+    },
+    {
+        $group: {
+            _id: "$_id",
+            userId: { $first: "$userId" },
+            content: { $first: "$content" },
+            totalLikes: {
+                $sum: {
+                    $cond: [
+                        { $ne: ["$postLikes", null] },
+                        1,
+                        0
+                    ]
+                }
+            }
+        }
+    },
+    {
+        $lookup: {
+            from: "users",
+            localField: "userId",
+            foreignField: "_id",
+            as: "userDetails"
+        }
+    },
+    {
+        $unwind: {
+            path: "$userDetails",
+            preserveNullAndEmptyArrays: true
+        }
+    },
+    {
+        $project: {
+            _id: 1,
+            content: 1,
+            userName: "$userDetails.name",
+            totalLikes: 1
+        }
+    },
+    {
+        $sort: {
+            totalLikes: -1
+        }
+    }
+]);
+
+db.posts.aggregate([
+    {
+        $match: {}
+    },
+    {
+        $group: {
+            _id: "$userId",
+            totalPosts: { $sum: 1 }
+        }
+    },
+    {
+        $lookup: {
+            from: "users",
+            localField: "_id",
+            foreignField: "_id",
+            as: "userDetails"
+        }
+    },
+    {
+        $unwind: "$userDetails"
+    },
+    {
+        $project: {
+            _id: 0,
+            userName: "$userDetails.name",
+            totalPosts: 1
+        }
+    },
+    {
+        $sort: {
+            totalPosts: -1
+        }
+    }
+]);
+
+db.posts.aggregate([
+    {
+        $match: {}
+    },
+    {
+        $lookup: {
+            from: "comments",
+            localField: "_id",
+            foreignField: "postId",
+            as: "postComments"
+        }
+    },
+    {
+        $addFields: {
+            commentCount: { $size: "$postComments" }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            averageComments: {
+                $avg: "$commentCount"
+            },
+            totalPosts: {
+                $sum: 1
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            totalPosts: 1,
+            averageComments: 1
+        }
+    }
+]);

@@ -1,0 +1,110 @@
+db.users.insertMany([
+    {_id: ObjectId("660000000000000000000001"), name: "Rahul", email: "rahul@gmail.com", age: 21},
+    {_id: ObjectId("660000000000000000000002"), name: "Priya", email: "priya@gmail.com", age: 22},
+    {_id: ObjectId("660000000000000000000003"), name: "Vikram", email: "vikram@gmail.com", age: 23},
+    {_id: ObjectId("660000000000000000000004"), name: "Aman", email: "aman@gmail.com", age: 20},
+    {_id: ObjectId("660000000000000000000005"), name: "Neha", email: "neha@gmail.com", age: 21},
+    {_id: ObjectId("660000000000000000000006"), name: "Karan", email: "karan@gmail.com", age: 24}
+]);
+
+db.posts.insertMany([
+    {_id: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000001"), content: "Learning MongoDB"},
+    {_id: ObjectId("670000000000000000000002"), userId: ObjectId("660000000000000000000001"), content: "Learning JavaScript"},
+    {_id: ObjectId("670000000000000000000003"), userId: ObjectId("660000000000000000000002"), content: "My First Project"},
+    {_id: ObjectId("670000000000000000000004"), userId: ObjectId("660000000000000000000002"), content: "Database Concepts"},
+    {_id: ObjectId("670000000000000000000005"), userId: ObjectId("660000000000000000000003"), content: "Web Development"},
+    {_id: ObjectId("670000000000000000000006"), userId: ObjectId("660000000000000000000003"), content: "Coding Practice"},
+    {_id: ObjectId("670000000000000000000007"), userId: ObjectId("660000000000000000000004"), content: "Technology Updates"},
+    {_id: ObjectId("670000000000000000000008"), userId: ObjectId("660000000000000000000005"), content: "Artificial Intelligence"},
+    {_id: ObjectId("670000000000000000000009"), userId: ObjectId("660000000000000000000006"), content: "Cloud Computing"},
+    {_id: ObjectId("670000000000000000000010"), userId: ObjectId("660000000000000000000006"), content: "My New Journey"}
+]);
+
+db.comments.insertMany([
+    {_id: ObjectId("680000000000000000000001"), postId: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000002"), text: "Great post!", createdAt: ISODate("2026-01-10T10:00:00Z")},
+    {_id: ObjectId("680000000000000000000002"), postId: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000003"), text: "Very useful", createdAt: ISODate("2026-01-10T10:05:00Z")},
+    {_id: ObjectId("680000000000000000000003"), postId: ObjectId("670000000000000000000002"), userId: ObjectId("660000000000000000000004"), text: "Nice work", createdAt: ISODate("2026-01-10T10:10:00Z")},
+    {_id: ObjectId("680000000000000000000004"), postId: ObjectId("670000000000000000000002"), userId: ObjectId("660000000000000000000005"), text: "Excellent", createdAt: ISODate("2026-01-10T10:15:00Z")},
+    {_id: ObjectId("680000000000000000000005"), postId: ObjectId("670000000000000000000003"), userId: ObjectId("660000000000000000000001"), text: "Amazing project", createdAt: ISODate("2026-01-10T10:20:00Z")},
+    {_id: ObjectId("680000000000000000000006"), postId: ObjectId("670000000000000000000003"), userId: ObjectId("660000000000000000000003"), text: "Well done", createdAt: ISODate("2026-01-10T10:25:00Z")},
+    {_id: ObjectId("680000000000000000000007"), postId: ObjectId("670000000000000000000004"), userId: ObjectId("660000000000000000000004"), text: "Good explanation", createdAt: ISODate("2026-01-10T10:30:00Z")},
+    {_id: ObjectId("680000000000000000000008"), postId: ObjectId("670000000000000000000005"), userId: ObjectId("660000000000000000000005"), text: "Very informative", createdAt: ISODate("2026-01-10T10:35:00Z")},
+    {_id: ObjectId("680000000000000000000009"), postId: ObjectId("670000000000000000000005"), userId: ObjectId("660000000000000000000006"), text: "Thanks for sharing", createdAt: ISODate("2026-01-10T10:40:00Z")},
+    {_id: ObjectId("680000000000000000000010"), postId: ObjectId("670000000000000000000006"), userId: ObjectId("660000000000000000000001"), text: "Keep it up", createdAt: ISODate("2026-01-10T10:45:00Z")},
+    {_id: ObjectId("680000000000000000000011"), postId: ObjectId("670000000000000000000007"), userId: ObjectId("660000000000000000000002"), text: "Interesting", createdAt: ISODate("2026-01-10T10:50:00Z")},
+    {_id: ObjectId("680000000000000000000012"), postId: ObjectId("670000000000000000000008"), userId: ObjectId("660000000000000000000003"), text: "Great information", createdAt: ISODate("2026-01-10T10:55:00Z")},
+    {_id: ObjectId("680000000000000000000013"), postId: ObjectId("670000000000000000000008"), userId: ObjectId("660000000000000000000004"), text: "Very helpful", createdAt: ISODate("2026-01-10T11:00:00Z")},
+    {_id: ObjectId("680000000000000000000014"), postId: ObjectId("670000000000000000000009"), userId: ObjectId("660000000000000000000005"), text: "Nice content", createdAt: ISODate("2026-01-10T11:05:00Z")},
+    {_id: ObjectId("680000000000000000000015"), postId: ObjectId("670000000000000000000009"), userId: ObjectId("660000000000000000000001"), text: "Excellent post", createdAt: ISODate("2026-01-10T11:10:00Z")}
+]);
+
+db.likes.insertMany([
+    {_id: ObjectId("690000000000000000000001"), postId: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000002")},
+    {_id: ObjectId("690000000000000000000002"), postId: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000003")},
+    {_id: ObjectId("690000000000000000000003"), postId: ObjectId("670000000000000000000001"), userId: ObjectId("660000000000000000000004")},
+    {_id: ObjectId("690000000000000000000004"), postId: ObjectId("670000000000000000000002"), userId: ObjectId("660000000000000000000002")},
+    {_id: ObjectId("690000000000000000000005"), postId: ObjectId("670000000000000000000002"), userId: ObjectId("660000000000000000000003")},
+    {_id: ObjectId("690000000000000000000006"), postId: ObjectId("670000000000000000000003"), userId: ObjectId("660000000000000000000001")},
+    {_id: ObjectId("690000000000000000000007"), postId: ObjectId("670000000000000000000003"), userId: ObjectId("660000000000000000000004")},
+    {_id: ObjectId("690000000000000000000008"), postId: ObjectId("670000000000000000000004"), userId: ObjectId("660000000000000000000005")},
+    {_id: ObjectId("690000000000000000000009"), postId: ObjectId("670000000000000000000004"), userId: ObjectId("660000000000000000000006")},
+    {_id: ObjectId("690000000000000000000010"), postId: ObjectId("670000000000000000000005"), userId: ObjectId("660000000000000000000001")},
+    {_id: ObjectId("690000000000000000000011"), postId: ObjectId("670000000000000000000005"), userId: ObjectId("660000000000000000000002")},
+    {_id: ObjectId("690000000000000000000012"), postId: ObjectId("670000000000000000000006"), userId: ObjectId("660000000000000000000003")},
+    {_id: ObjectId("690000000000000000000013"), postId: ObjectId("670000000000000000000006"), userId: ObjectId("660000000000000000000004")},
+    {_id: ObjectId("690000000000000000000014"), postId: ObjectId("670000000000000000000007"), userId: ObjectId("660000000000000000000005")},
+    {_id: ObjectId("690000000000000000000015"), postId: ObjectId("670000000000000000000007"), userId: ObjectId("660000000000000000000006")},
+    {_id: ObjectId("690000000000000000000016"), postId: ObjectId("670000000000000000000008"), userId: ObjectId("660000000000000000000001")},
+    {_id: ObjectId("690000000000000000000017"), postId: ObjectId("670000000000000000000008"), userId: ObjectId("660000000000000000000002")},
+    {_id: ObjectId("690000000000000000000018"), postId: ObjectId("670000000000000000000009"), userId: ObjectId("660000000000000000000003")},
+    {_id: ObjectId("690000000000000000000019"), postId: ObjectId("670000000000000000000010"), userId: ObjectId("660000000000000000000004")},
+    {_id: ObjectId("690000000000000000000020"), postId: ObjectId("670000000000000000000010"), userId: ObjectId("660000000000000000000005")}
+]);
+
+// Display all collections
+
+print("USERS:");
+db.users.find();
+
+print("POSTS:");
+db.posts.find();
+
+print("COMMENTS:");
+db.comments.find();
+
+print("LIKES:");
+db.likes.find();
+
+// Find posts by Rahul
+
+print("POSTS BY RAHUL:");
+db.posts.find({
+    userId: ObjectId("660000000000000000000001")
+});
+
+// Update one post
+
+db.posts.updateOne(
+    {_id: ObjectId("670000000000000000000001")},
+    {$set: {content: "Learning MongoDB and NoSQL"}}
+);
+
+print("POSTS AFTER UPDATE:");
+db.posts.find();
+
+// Delete one comment
+
+db.comments.deleteOne({
+    _id: ObjectId("680000000000000000000015")
+});
+
+print("COMMENTS AFTER DELETE:");
+db.comments.find();
+
+// Verify document counts
+
+print("FINAL COUNTS:");
+print("Users:", db.users.countDocuments());
+print("Posts:", db.posts.countDocuments());
+print("Comments:", db.comments.countDocuments());
+print("Likes:", db.likes.countDocuments());

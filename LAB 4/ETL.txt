@@ -1,0 +1,70 @@
+Q7: ETL PIPELINE
+
+1. Introduction:
+
+An ETL (Extract, Transform, Load) pipeline periodically transfers data from MongoDB posts and likes collections into a separate analytics store for reporting and analysis.
+
+2. Data Lake Stage (Raw Data):
+
+The data lake stores raw and unprocessed data extracted from MongoDB.
+
+It contains:
+- Post ID
+- User ID
+- Post content
+- Post creation date
+- Like ID
+- User ID of the person who liked the post
+- Post ID associated with each like
+
+Raw data is stored in its original format for future analysis.
+
+3. Data Warehouse Stage (Structured Data):
+
+The data warehouse stores cleaned, transformed and aggregated data.
+
+It contains:
+- Post ID
+- User ID
+- Total likes per post
+- Total posts per user
+- Daily engagement count
+- Post creation date
+
+4. Transformation Process:
+
+The ETL pipeline performs the following steps:
+
+Extract:
+Fetch posts and likes data from MongoDB collections.
+
+Transform:
+Use aggregation operations similar to Q3:
+- $match to filter required records.
+- $group to calculate total likes per post.
+- $sort to arrange posts by engagement.
+- $lookup to join posts with users.
+- Calculate daily engagement statistics.
+
+Load:
+Store the transformed and aggregated results in the analytics data warehouse.
+
+5. Business Analyst Report:
+
+A business analyst can generate a Daily Engagement Trend Report.
+
+This report shows:
+- Total posts created each day.
+- Total likes received each day.
+- Most popular posts.
+- User engagement trends.
+
+This helps identify popular content and understand user activity over time.
+
+6. Data Lake vs Data Warehouse:
+
+A data lake stores large amounts of raw data in its original format, whereas a data warehouse stores cleaned, structured and aggregated data that is ready for reporting and analysis.
+
+7. Conclusion:
+
+The ETL pipeline helps convert raw social media data into meaningful business insights and supports better decision-making.

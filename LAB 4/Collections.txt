@@ -1,0 +1,44 @@
+db.createCollection("users");
+db.createCollection("posts");
+db.createCollection("comments");
+db.createCollection("likes");
+
+db.users.insertOne({
+    _id: ObjectId("650000000000000000000001"),
+    name: "Rahul",
+    email: "rahul@gmail.com",
+    age: 21
+});
+
+db.posts.insertOne({
+    _id: ObjectId("650000000000000000000002"),
+    userId: ObjectId("650000000000000000000001"),
+    content: "Learning MongoDB",
+    createdAt: ISODate("2026-01-10T10:00:00Z")
+});
+
+db.comments.insertOne({
+    _id: ObjectId("650000000000000000000003"),
+    postId: ObjectId("650000000000000000000002"),
+    userId: ObjectId("650000000000000000000001"),
+    text: "Great post!",
+    createdAt: ISODate("2026-01-10T11:00:00Z")
+});
+
+db.likes.insertOne({
+    _id: ObjectId("650000000000000000000004"),
+    postId: ObjectId("650000000000000000000002"),
+    userId: ObjectId("650000000000000000000001")
+});
+
+print("USERS:");
+db.users.find();
+
+print("POSTS:");
+db.posts.find();
+
+print("COMMENTS:");
+db.comments.find();
+
+print("LIKES:");
+db.likes.find();

@@ -1,0 +1,57 @@
+1. Design:
+
+A Redis key-value store will be used alongside MongoDB collections to cache frequently accessed user feeds and sessions.
+
+2. Key Format and Value Structure:
+
+Key 1: user:session:<userId>
+
+Value:
+{
+  "userId": "660000000000000000000001",
+  "username": "Rahul",
+  "loginStatus": "active",
+  "lastActivity": "2026-01-10T10:00:00Z"
+}
+
+Key 2: user:feed:<userId>
+
+Value:
+{
+  "userId": "660000000000000000000001",
+  "posts": [
+    {
+      "postId": "670000000000000000000001",
+      "content": "Learning MongoDB",
+      "likes": 3
+    },
+    {
+      "postId": "670000000000000000000002",
+      "content": "Learning JavaScript",
+      "likes": 2
+    }
+  ]
+}
+
+Key 3: post:likes:<postId>
+
+Value:
+{
+  "postId": "670000000000000000000001",
+  "totalLikes": 3
+}
+
+3. Advantages of Key-Value Store:
+
+A key-value store is faster and more appropriate when frequently requested data needs to be accessed quickly.
+
+Example:
+When Rahul opens his profile, his frequently accessed feed can be retrieved directly from Redis instead of repeatedly querying MongoDB posts and comments collections.
+
+4. Limitation:
+
+A key-value store is not sufficient on its own when complex queries, filtering, searching, or aggregation are required. MongoDB is needed for permanent storage and complex database operations.
+
+5. Conclusion:
+
+Redis provides fast access to frequently used cached data, while MongoDB stores permanent documents and supports complex queries. Both systems work together to improve application performance.
